@@ -13,6 +13,7 @@ import type { AeoAudit, AeoWorkspace } from '../aeo/aeo';
 import type { ContentAudit } from '../content/content';
 import { topUpCandidates, type TopUpCandidate } from './plan-topup';
 import { namePlanActions } from './plan-names';
+import { shapeMonthOne } from './plan-month1';
 import { pageCards } from '../mapping/page-cards';
 import { AFTER_CANONICAL, CLEANUP_DOER, CLEANUP_ITEMS, cleanupPages, cleanupTask, NEEDS_APPROVAL, PAGE_GROUPS, SITE_WIDE_ITEMS, weeklyCheckTask, type CleanupItem, type CleanupPage, type PageGroup } from './cleanup';
 import { ACTION_BUCKETS, beforeState, type ActionItem, type ActionWorkspace, type Suggestion } from './actions';
@@ -729,6 +730,7 @@ export async function writeAiPlan(
   ensureMetaBatches(raw, pageMeta, pages);
   const topUp = topUpCandidates({ report: args.report, extras: args.extras, prompts: questions, domain: args.domain, kind: b.businessType });
   const checked = checkPlan(raw, b, pages, topUp, { issues, needsDeveloper, questions: questions.length });
+  shapeMonthOne(checked.plan, { pageMeta, pages, topUp, mapping: args.mapping }, checked.notes);
   if (settled.kept || settled.review.length || settled.fixed) checked.notes.unshift(`Titles and descriptions: ${settled.kept} good current one(s) kept instead of a draft, ${settled.fixed} draft(s) fixed on a second try, ${settled.review.length} left as they are for a person to review.`);
   if (own.dropped.length) checked.notes.unshift(`Left out ${own.dropped.length} AI question(s) that are not about this website (e.g. "${own.dropped[0]}").`);
   const validation = validatePlan(checked.plan, { issues, needsDeveloper, pages, capacity: b.capacity, banned: b.bannedWords ?? [], pageMeta, listedUrls: listed.urls, metaReview: settled.review });
@@ -792,7 +794,7 @@ function attachPageMeta(ws: ActionWorkspace, rows: { url: string; title: string;
       const target = batches.find((a) => a.urls.some((u) => normPlanUrl(u) === key)) ?? batches.find((a) => a.plan!.pageGroup === groupOf.get(key)) ?? batches[0]!;
       const now = item === 'meta_title' ? raw.get(key)?.title : raw.get(key)?.description;
       target.changes = [...(target.changes ?? []), {
-        id: item === 'meta_title' ? 'title' : 'meta', label: `${item === 'meta_title' ? 'Title tag' : 'Meta description'} · ${pathOf(r.url)}`,
+        id: item === 'meta_title' ? 'title' : 'meta', label: `${item === 'meta_title' ? 'Meta title' : 'Meta description'} · ${pathOf(r.url)}`,
         now: now || '(missing)', suggested, data: { url: r.url },
       }];
       if (!target.urls.some((u) => normPlanUrl(u) === key)) target.urls = [...target.urls, r.url];

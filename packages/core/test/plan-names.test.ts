@@ -46,8 +46,10 @@ describe('task titles name the pages (bug 8)', () => {
     expect(ownerGroupOf({ url: 'https://maxbox.uk/policies/refund-policy', pageType: 'other' })).toBe('Policy pages');
     expect(ownerGroupOf({ url: 'https://maxbox.uk/blogs/news/x', pageType: 'other' })).toBe('Blog posts');
     expect(ownerGroupOf({ url: 'https://maxbox.uk/pages/about-us/', pageType: 'about' })).toBe('Company pages');
-    expect(siteWideTitle('meta_title', [{ name: 'About Us', group: 'Company pages' }, { name: 'Contact', group: 'Company pages' }])).toBe('New titles for About Us and Contact');
-    expect(siteWideTitle('meta_title', Array.from({ length: 54 }, (_, i) => ({ name: `P${i}`, group: 'Product pages' as const })))).toBe('New titles for 54 product pages');
+    expect(siteWideTitle('meta_title', [{ name: 'About Us', group: 'Company pages' }, { name: 'Contact', group: 'Company pages' }])).toBe('New meta titles for About Us and Contact');
+    expect(siteWideTitle('meta_title', [{ name: 'Homepage', group: 'Homepage' }])).toBe('New meta title for the homepage');
+    expect(siteWideTitle('meta_title', [{ name: 'About Us', group: 'Company pages' }])).toBe('New meta title for the About Us page');
+    expect(siteWideTitle('meta_title', Array.from({ length: 54 }, (_, i) => ({ name: `P${i}`, group: 'Product pages' as const })))).toBe('New meta titles for 54 product pages');
     expect(ownerText('Fix 2 other pages and the money pages')).not.toMatch(INTERNAL_GROUP_TERMS);
   });
 
@@ -62,13 +64,16 @@ describe('task titles name the pages (bug 8)', () => {
     for (const text of [workspace.aiPlan!.summary, ...workspace.aiPlan!.months.flatMap((m) => [m.theme, m.goal])]) expect(text).not.toMatch(INTERNAL_GROUP_TERMS);
 
     const titles = tasks.map((a) => a.title);
-    expect(titles).toContain('New titles for About Us and Contact');
-    expect(titles).toContain('New titles for 6 product pages');
+    // One meta title task per page (2026-11-30), named after the page.
+    expect(titles).toContain('New meta title for the About Us page');
+    expect(titles).toContain('New meta title for the Contact page');
     expect(titles).toContain('Add a direct answer to About Us');
-    const productBatch = tasks.find((a) => a.title === 'New titles for 6 product pages')!;
-    expect(productBatch.plan!.groupLabel).toBe('Product pages');
-    expect(productBatch.plan!.pages).toHaveLength(6);
-    expect(productBatch.plan!.pages![0]).toMatchObject({ name: 'Dog Chew 1', before: '“Dog Chew 1 | Maxbox” (19 characters)' });
+    const product = tasks.find((a) => a.title === 'New meta title for the Dog Chew 1 page')!;
+    expect(product.plan!.groupLabel).toBe('Product pages');
+    expect(product.plan!.pages).toHaveLength(1);
+    expect(product.plan!.pages![0]).toMatchObject({ name: 'Dog Chew 1', before: '“Dog Chew 1 | Maxbox” (19 characters)' });
+    expect(tasks.filter((a) => a.plan!.siteWideItem === 'meta_title' && a.plan!.month === 1).every((a) => a.urls.length === 1)).toBe(true);
+    expect(tasks.filter((a) => a.plan!.month === 1).length).toBeGreaterThan(25);
     // Batches the code added from the crawl are named the same way.
     for (const a of tasks.filter((x) => x.plan!.siteWideItem && x.plan!.siteWideItem !== 'weekly_check')) {
       expect(a.title).not.toMatch(/: fix \d+/);
