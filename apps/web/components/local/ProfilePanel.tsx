@@ -1,4 +1,5 @@
 import type { GbpLocation, GbpPost, GbpReview } from '@seo/core';
+import { siteUrl } from '@seo/core';
 import { cn } from '@/lib/tones';
 import { ChooseLocationForm, DisconnectGbp, PostComposer, ProfileLinkForm, ReplyForm } from './gbp-forms';
 
@@ -81,7 +82,7 @@ export function ProfilePanel({ d }: { d: ProfilePanelData }) {
           <div className="flex flex-col gap-3 border-t border-border pt-4">
             <h3 className="font-bold">Publish an update</h3>
             <p className="text-sm text-ink-2">Profiles that post every week or two look active to Google and to customers. {d.live.posts[0] ? `Last post: ${day(d.live.posts[0].createTime)}.` : 'No posts yet.'}</p>
-            <PostComposer domain={d.domain} website={`https://${d.domain}/`} />
+            <PostComposer domain={d.domain} website={siteUrl(d.domain)} />
           </div>
         </>
       )}

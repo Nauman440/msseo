@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { siteUrl } from '@seo/core';
 import { cn } from '@/lib/tones';
 
 export type ProjectRow = {
@@ -73,7 +74,7 @@ export function ProjectList({ projects }: { projects: ProjectRow[] }) {
             <Link href={`/monitor/${p.domain}`} className={TOOL}>
               Monitoring
             </Link>
-            <Link href={`/audits/new?url=${encodeURIComponent(p.latest?.url ?? `https://${p.domain}/`)}`} className="inline-flex min-h-10 items-center rounded-button border border-border-strong px-4 text-sm font-semibold hover:border-ink-3">
+            <Link href={`/audits/new?url=${encodeURIComponent(p.latest?.url ?? siteUrl(p.domain))}`} className="inline-flex min-h-10 items-center rounded-button border border-border-strong px-4 text-sm font-semibold hover:border-ink-3">
               Re-audit
             </Link>
           </nav>

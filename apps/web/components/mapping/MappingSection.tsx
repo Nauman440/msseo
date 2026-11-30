@@ -1,4 +1,4 @@
-import { blogIdeas, normUrl, type KeywordRecord } from '@seo/core';
+import { blogIdeas, normUrl, siteUrl, type KeywordRecord } from '@seo/core';
 import { viewHref } from '@/components/keywords/KeywordTabs';
 import { customerAudits } from '@/lib/customer-data';
 import { getKeywordWorkspace } from '@/lib/keywords';
@@ -27,7 +27,7 @@ export async function MappingSection({ domain, base, audience, keywords, params 
   params: MappingParams;
 }) {
   const href = (extra: Record<string, string> = {}) => viewHref(base, 'mapping', extra);
-  const audits = await customerAudits(`https://${domain}/`);
+  const audits = await customerAudits(siteUrl(domain));
   const reportPages = audits.latest?.pages ?? [];
 
   if (params.topic) {
