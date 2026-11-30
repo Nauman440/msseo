@@ -151,7 +151,7 @@ async function metaItems(c: Ctx, jobs: { a: ActionItem; field: 'title' | 'descri
     const now = j.field === 'title' ? currentTitle(j.page) : currentDesc(j.page);
     // KEEP rule: a current value that passes stays, whatever the draft says.
     if (now && !check({ ...j, draft: null, problems: [] }, now).length) {
-      push(c, j.a, { type: j.field === 'title' ? 'meta_title' : 'meta_description', target: target(j.page), url: j.page.url, label: `${j.field === 'title' ? 'Title tag' : 'Meta description'} · ${nameOf(j.page)}`, before: now, newValue: null, status: 'keep', reason: 'The current text already meets every rule.' });
+      push(c, j.a, { type: j.field === 'title' ? 'meta_title' : 'meta_description', target: target(j.page), url: j.page.url, label: `${j.field === 'title' ? 'Meta title' : 'Meta description'} · ${nameOf(j.page)}`, before: now, newValue: null, status: 'keep', reason: 'The current text already meets every rule.' });
       continue;
     }
     const planned = plannedValue(j.a, j.field === 'title' ? 'title' : 'meta', j.page);
@@ -189,7 +189,7 @@ async function metaItems(c: Ctx, jobs: { a: ActionItem; field: 'title' | 'descri
   }
   for (const j of open) {
     const type = j.field === 'title' ? 'meta_title' : 'meta_description';
-    const label = `${j.field === 'title' ? 'Title tag' : 'Meta description'} · ${nameOf(j.page)}`;
+    const label = `${j.field === 'title' ? 'Meta title' : 'Meta description'} · ${nameOf(j.page)}`;
     const before = j.field === 'title' ? currentTitle(j.page) : currentDesc(j.page);
     // Plugin values are what the SEO field stores: the title without a suffix the site adds itself.
     const value = j.draft && j.field === 'title' && suffix && j.draft.endsWith(suffix) ? j.draft.slice(0, -suffix.length) : j.draft;

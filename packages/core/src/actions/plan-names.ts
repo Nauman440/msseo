@@ -5,7 +5,7 @@ import { missingSchema, type CleanupItem, type CleanupPage } from './cleanup';
 
 /**
  * Bug 8 (2026-11-25): owners could not tell which pages a task touches. Task titles now name the pages
- * (up to 4: "New titles for About Us and Contact"), or an owner-friendly group and a count ("New titles
+ * (one page: "New meta title for the About Us page"; up to 4: "New meta descriptions for About Us and Contact"), or an owner-friendly group and a count ("New meta descriptions
  * for 54 product pages"), every page is listed with its before and after inside the task, and the
  * internal group names (money pages, main pages, other pages, information pages) never reach the screen.
  */
@@ -69,7 +69,7 @@ export function ownerText(s: string): string {
 }
 
 const VERB: Record<CleanupItem, string> = {
-  meta_title: 'New titles for', meta_description: 'New meta descriptions for', h1: 'One main heading (H1) on', canonical: 'Canonical tags on',
+  meta_title: 'New meta titles for', meta_description: 'New meta descriptions for', h1: 'One main heading (H1) on', canonical: 'Canonical tags on',
   alt_text: 'Image alt text on', schema: 'Schema markup on', open_graph: 'Link previews (Open Graph) for',
 };
 const list = (names: string[]) => (names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
@@ -85,7 +85,11 @@ export function pagesPhrase(pages: { name: string; group: OwnerGroup }[]): strin
   }
   return `${n} pages`;
 }
-export const siteWideTitle = (item: CleanupItem, pages: { name: string; group: OwnerGroup }[]) => `${VERB[item]} ${pagesPhrase(pages)}`;
+/** One page's meta title task reads "New meta title for the homepage" / "New meta title for the About Us page". */
+export function siteWideTitle(item: CleanupItem, pages: { name: string; group: OwnerGroup }[]): string {
+  if (item === 'meta_title' && pages.length === 1) return `New meta title for the ${pages[0]!.name === 'Homepage' ? 'homepage' : `${pages[0]!.name} page`}`;
+  return `${VERB[item]} ${pagesPhrase(pages)}`;
+}
 /** "Product pages" for one group, else "Homepage, Company pages" (chip on the task). */
 export const groupsLabel = (pages: { group: OwnerGroup }[]) => [...new Set(pages.map((p) => p.group))].sort((a, b) => OWNER_GROUPS.indexOf(a) - OWNER_GROUPS.indexOf(b)).join(', ');
 
@@ -134,7 +138,7 @@ export function namePlanActions(ws: ActionWorkspace, ctx: { report?: { pages?: R
         return { url: u, name: pages[i]!.name, before, after };
       });
       for (const c of a.changes ?? []) {
-        if (typeof c.data?.url === 'string') c.label = `${c.id === 'title' ? 'Title tag' : c.id === 'meta' ? 'Meta description' : c.label.split(' · ')[0]} · ${info(c.data.url).name}`;
+        if (typeof c.data?.url === 'string') c.label = `${c.id === 'title' ? 'Meta title' : c.id === 'meta' ? 'Meta description' : c.label.split(' · ')[0]} · ${info(c.data.url).name}`;
       }
     } else if (a.urls.length && a.urls.length <= 4) {
       for (const u of a.urls) {
