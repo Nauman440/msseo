@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { diffReports } from '@seo/core';
+import { diffReports, siteUrl } from '@seo/core';
 import { Container, SectionHeader } from '@/components/landing/primitives';
 import { ChangesSinceLast } from '@/components/project/ChangesSinceLast';
 import { DeleteAuditButton } from '@/components/project/DeleteAuditButton';
@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
           <Link href={`/keywords/${project.domain}`} className="inline-flex min-h-11 items-center rounded-button border border-border-strong bg-surface px-5 text-sm font-semibold hover:border-ink-3">
             Keywords
           </Link>
-        <Link href={`/audits/new?url=${encodeURIComponent(latest?.url ?? `https://${project.domain}/`)}`} className={BUTTON}>
+        <Link href={`/audits/new?url=${encodeURIComponent(latest?.url ?? siteUrl(project.domain))}`} className={BUTTON}>
           Re-audit
         </Link>
         </div>

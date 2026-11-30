@@ -1,4 +1,5 @@
 import type { ConnectionView } from '@/lib/connections';
+import { siteUrl } from '@seo/core';
 import { INPUT } from '@/components/competitors/forms';
 import { CheckAndDisconnect } from './forms';
 
@@ -78,7 +79,7 @@ export function SiteConnectionCard({ domain, connection: c, back, ready, shopify
               <input type="hidden" name="back" value={back} />
               <label className="flex flex-col gap-1 text-sm font-semibold">
                 Site address
-                <input name="site" defaultValue={`https://${domain}`} className={INPUT} />
+                <input name="site" defaultValue={siteUrl(domain)} className={INPUT} />
               </label>
               <p className="text-[13px] text-ink-2">You approve the connection in WordPress (an editor or administrator account). Then install our small plugin.</p>
               <button type="submit" className={`${BUTTON} w-fit`}>Connect WordPress</button>

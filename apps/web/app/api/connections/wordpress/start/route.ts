@@ -15,7 +15,9 @@ export async function GET(req: NextRequest) {
   const { domain, viewer, origin, back } = await startGuard(req);
   if (!viewer) return NextResponse.redirect(new URL('/login', origin));
   if (!connectionsReady()) return withMessage(origin, back, 'error', 'Connecting websites is not set up on this server yet (ENCRYPTION_KEY).');
-  const raw = (req.nextUrl.searchParams.get('site') || siteUrl(domain)).trim();
+  const typed = (req.nextUrl.searchParams.get('site') || '').trim();
+  // A site key ("host~folder") is not an address: turn it into the website's own address.
+  const raw = !typed ? siteUrl(domain) : typed.includes('~') ? siteUrl(siteKey(typed.replace(/^https?:\/\//i, '').replace(/\/+$/, ''))) : typed;
   let site: URL;
   try {
     site = new URL(/^https?:\/\//.test(raw) ? raw : `https://${raw}`);
