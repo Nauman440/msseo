@@ -87,7 +87,7 @@ test('landing page is public, indexable and sends the URL into the free audit', 
   const account = page.getByRole('navigation', { name: 'Account' });
   await expect(account.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
   await expect(account.getByRole('link', { name: 'Sign up' })).toHaveAttribute('href', '/signup');
-  await page.getByLabel('Enter your website to start').fill('clientsite.com');
+  await page.getByLabel("Enter your HVAC company's website to start").fill('clientsite.com');
   await page.getByRole('button', { name: 'Show me what to fix' }).click();
   await expect(page).toHaveURL(/\/free\?url=clientsite\.com/);
   await expect(page.getByLabel('Your website')).toHaveValue('clientsite.com');

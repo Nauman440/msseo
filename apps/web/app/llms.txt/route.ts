@@ -14,7 +14,7 @@ export function GET() {
     '',
     `> ${SITE_DESCRIPTION}`,
     '',
-    `MSScore is built by ${COMPANY.name} (${COMPANY.url}). The free SEO audit is available today; automatic fixes, scheduled reports, AI search tracking and paid plans are coming soon.`,
+    `MSScore is built by ${COMPANY.name} (${COMPANY.url}) for HVAC companies (heating, cooling and air conditioning). The free SEO audit is available today; automatic fixes, scheduled reports, AI search tracking and paid plans are coming soon.`,
     '',
     '## What the free audit checks',
     '',
@@ -29,7 +29,7 @@ export function GET() {
     ...live.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
     '## Links',
     '',
-    `- [Run a free SEO audit](${SITE_URL}/): the MSScore homepage`,
+    `- [Run a free HVAC SEO audit](${SITE_URL}/): the MSScore homepage`,
     `- [Morosoft Technologies](${COMPANY.url}): the company behind MSScore`,
     '',
   ].join('\n');

@@ -20,7 +20,7 @@ export default async function AreaPage() {
 
   return (
     <SignupShell step={3} plan={account.plan} audit={audit} signedIn>
-      <StepHeading step={3} title="Where are your customers?" intro="We will target searches from people in the places you serve." />
+      <StepHeading step={3} title="Where are your customers?" intro="We will target heating and cooling searches from homeowners in the places you serve." />
       <StepForm action={saveAreaAction} backHref={stepPath(2)}>
         <label className="flex flex-col gap-1.5">
           <span className={SIGNUP_LABEL}>Country</span>

@@ -9,7 +9,7 @@ export const SITE_URL = (process.env.PUBLIC_SITE_URL || 'https://msseo.tech').re
 export const SITE_NAME = 'MSScore';
 export const COMPANY = { name: 'Morosoft Technologies', url: 'https://morosoft.com/' };
 export const SITE_DESCRIPTION =
-  'MSScore is a free SEO audit tool by Morosoft. It checks technical SEO, on-page SEO, speed, mobile and AI search readiness, gives your website a health score and a prioritised list of what to fix first.';
+  'MSScore is SEO on autopilot for HVAC companies, by Morosoft. Its free audit checks an HVAC website for technical SEO, on-page SEO, speed, mobile and AI search readiness, gives it a health score and a prioritised list of what to fix first.';
 
 /** Landing-page audit boxes and buttons: the public free audit (step 8). The team uses /audits/new. */
 export const AUDIT_HREF = '/free';

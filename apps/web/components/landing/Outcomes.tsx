@@ -2,8 +2,8 @@ import { Check, Cross, IconTile, type IconName } from './icons';
 import { ComingSoon, Container, CtaBlock, Panel, Section, SectionHeader } from './primitives';
 
 const OUTCOMES: { icon: IconName; title: string; body: string; soon?: boolean }[] = [
-  { icon: 'trend', title: 'More people find you', body: 'We fix what hides your pages, so you appear when customers search for your services.' },
-  { icon: 'phone', title: 'More visitors call you', body: 'Better titles, faster pages and stronger trust signals turn searchers into calls and enquiries.' },
+  { icon: 'trend', title: 'More people find you', body: 'We fix what hides your pages, so you appear when homeowners search for AC repair, furnace service or a new heat pump.' },
+  { icon: 'phone', title: 'More visitors call you', body: 'Better titles, faster pages and stronger trust signals (licences, reviews, financing) turn searchers into service calls.' },
   { icon: 'shield', title: 'You stay in control', body: 'Nothing changes without your approval, and one click undoes any change.', soon: true },
   { icon: 'bars', title: 'You see what you paid for', body: 'Daily alerts, weekly summaries and a monthly report in plain language.', soon: true },
 ];
@@ -12,7 +12,7 @@ const ALONE = [
   'Problems stay hidden for months',
   'You pay for SEO tools you have no time to use',
   'You never know what your SEO money did',
-  'Competitors keep taking the calls',
+  'Other HVAC companies keep taking the calls',
 ];
 
 const WITH = [
@@ -28,8 +28,8 @@ export function Outcomes() {
       <Container className="flex flex-col gap-9">
         <SectionHeader
           eyebrow="Why it works"
-          title="What this does for your business"
-          intro="You do not need another SEO tool. You need more customers. Here is how we get you there."
+          title="What this does for your HVAC company"
+          intro="You do not need another SEO tool. You need more booked jobs. Here is how we get you there."
         />
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {OUTCOMES.map((o) => (

@@ -19,11 +19,11 @@ export default async function WebsitePage() {
 
   return (
     <SignupShell step={2} plan={account.plan} audit={audit} signedIn>
-      <StepHeading step={2} title={account.website ? `Hi ${firstName}, is this your website?` : `Hi ${firstName}, what is your website?`} intro="All our work will focus on this site. Change it if it is not right." />
+      <StepHeading step={2} title={account.website ? `Hi ${firstName}, is this your HVAC company's website?` : `Hi ${firstName}, what is your HVAC company's website?`} intro="All our work will focus on this site. Change it if it is not right." />
       <StepForm action={saveWebsiteAction}>
         <label className="flex flex-col gap-1.5">
           <span className={SIGNUP_LABEL}>Website address</span>
-          <input name="website" type="text" inputMode="url" autoComplete="url" required defaultValue={account.website ?? ''} placeholder="https://yourbusiness.com" className={SIGNUP_INPUT} />
+          <input name="website" type="text" inputMode="url" autoComplete="url" required defaultValue={account.website ?? ''} placeholder="https://yourhvaccompany.com" className={SIGNUP_INPUT} />
         </label>
         {sameSite && audit && (
           <div className="flex items-center gap-5 rounded-card border border-border bg-surface p-5">

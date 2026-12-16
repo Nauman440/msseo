@@ -42,7 +42,7 @@ export async function runContent(rawDomain: string, by: 'team' | 'customer'): Pr
       mapping,
       analysis,
     },
-    { pages: (urls) => fetchPageContents(urls), ai: openai ? createOpenAiClient(openai) : null, kind: keywords.businessType === 'shop' ? 'online shop' : 'local service business' },
+    { pages: (urls) => fetchPageContents(urls), ai: openai ? createOpenAiClient(openai) : null, kind: keywords.businessType === 'shop' ? 'online shop' : 'local HVAC company' },
   );
   await saveDoc(KIND, domain, audit);
   await logUsage('openai', audit.tokens);

@@ -103,8 +103,9 @@ describe('more shop clean-up', () => {
 describe('product shop mode', () => {
   it('uses buying phrases, no places, category pages and shopping questions', async () => {
     const { buildSeeds: seedsFor, clusterKeywords: cluster, emptyKeywordWorkspace: empty, templatePrompts, generatePrompts } = await import('../src');
-    const ws = empty('foldandfeel.co.uk', { businessType: 'shop', country: 'United Kingdom', seeds: { services: ['duvet covers'], locations: ['London'], brands: ['Christy'] } });
-    expect(ws.seeds.locations).toEqual([]); // a shop has no service area
+    // HVAC companies only: a new workspace is never a shop. Shop mode stays in the code (dormant), tested on a hand-made shop workspace.
+    expect(empty('foldandfeel.co.uk', { businessType: 'shop' }).businessType).toBe('services');
+    const ws = { ...empty('foldandfeel.co.uk', { country: 'United Kingdom', seeds: { services: ['duvet covers'], brands: ['Christy'] } }), businessType: 'shop' as const };
     expect(seedsFor(ws.seeds, 'shop')).toEqual(['duvet covers', 'best duvet covers', 'buy duvet covers', 'duvet covers online', 'duvet covers sale', 'luxury duvet covers', 'christy duvet covers']);
 
     const r = await cluster(null, { ...ws, keywords: [rec('buy duvet covers'), rec('how to wash duvet covers', { intent: 'informational' })] });

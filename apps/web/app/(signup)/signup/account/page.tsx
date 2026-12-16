@@ -79,7 +79,7 @@ export default async function AboutYouPage({ searchParams }: Props) {
 
   return (
     <SignupShell step={1} plan={plan} audit={audit} signedIn={false}>
-      <StepHeading step={1} title="Let's get you more customers" intro={`Create your account to start the ${PLANS[plan].name} plan. It takes about 2 minutes.`} />
+      <StepHeading step={1} title="Let's get your HVAC company more calls" intro={`Create your account to start the ${PLANS[plan].name} plan. It takes about 2 minutes.`} />
       {!authEnabled() && <p className="mb-6 rounded-tile bg-primary-soft px-4 py-3 text-sm text-primary-text">Sign-up needs login to be switched on (AUTH_SECRET) on this server.</p>}
       {publishableKey ? (
         <AccountWithCardForm publishableKey={publishableKey} trialDays={TRIAL_DAYS} price={`${PLANS[plan].price}${PLANS[plan].unit}`} testMode={stripeTestMode()} footer={footer}>

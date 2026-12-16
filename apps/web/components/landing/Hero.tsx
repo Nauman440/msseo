@@ -32,8 +32,8 @@ export function TopBar() {
           {/* Spacer keeps the message centred on wide screens while the account links sit on the right. */}
           <span aria-hidden className="hidden w-[150px] shrink-0 lg:block" />
           <p className="min-w-0 text-sm font-bold sm:text-center">
-            <span className="sm:hidden">Free SEO audit in minutes</span>
-            <span className="hidden sm:inline">Free SEO audit: see what is costing you customers in a few minutes.</span>
+            <span className="sm:hidden">Free HVAC SEO audit</span>
+            <span className="hidden sm:inline">Free SEO audit for HVAC companies: see what is costing you calls in a few minutes.</span>
           </p>
           {/* Returning customers and the team sign in here; new customers start the 7-day trial. */}
           <nav aria-label="Account" className="flex w-auto shrink-0 items-center justify-end gap-3 text-sm font-bold lg:w-[150px]">
@@ -72,16 +72,16 @@ export function Hero() {
           <div className="flex flex-wrap items-center gap-12">
             <div className="flex min-w-0 flex-[1.15_1_300px] flex-col gap-[22px]">
               <span className="self-start rounded-full bg-night-3 px-3.5 py-1.5 text-[13px] font-bold text-primary-tint">
-                SEO on autopilot for local businesses
+                SEO on autopilot for HVAC companies
               </span>
               <h1 className="font-display text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-mist sm:text-[50px]">
-                Get more customers from Google and AI search, <span className="text-primary-tint">without doing SEO yourself</span>
+                Get more HVAC calls from Google and AI search, <span className="text-primary-tint">without doing SEO yourself</span>
               </h1>
               <p className="max-w-[580px] text-[17px] leading-[1.6] text-mist-3 sm:text-[19px]">
-                Run a free audit to see what is costing you customers. Then approve the fixes with one click and watch your calls and leads grow.
+                Run a free audit to see why homeowners searching for AC repair, furnace or heat pump service are calling your competitors. Then approve the fixes with one click and watch your calls grow.
               </p>
               <div className="flex max-w-[640px] flex-col gap-3 rounded-card border border-night-line bg-night-2 p-[18px]">
-                <AuditForm id="hero-url" label="Enter your website to start" button="Show me what to fix" />
+                <AuditForm id="hero-url" label="Enter your HVAC company's website to start" button="Show me what to fix" />
                 <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-mist-3">
                   {['Free', 'No card needed', 'Results in a few minutes'].map((t) => (
                     <li key={t} className="flex items-center gap-2">

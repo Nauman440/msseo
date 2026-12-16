@@ -170,7 +170,7 @@ test('a visitor signs up from the free report and lands on their own dashboard',
 
   // Step 2 · the website from the free audit is pre-filled.
   await expect(page).toHaveURL(/\/signup\/website$/);
-  await expect(page.getByRole('heading', { name: 'Hi Ghazanfar, is this your website?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: "Hi Ghazanfar, is this your HVAC company's website?" })).toBeVisible();
   await expect(page.getByLabel('Website address')).toHaveValue('https://www.summitairhvac.com/'); // as audited (keeps www and any folder)
   await expect(page.getByText(/Your free audit found \d+ issues?/)).toBeVisible();
   await page.getByRole('button', { name: 'Continue' }).click();
@@ -191,9 +191,11 @@ test('a visitor signs up from the free report and lands on their own dashboard',
   // Step 4 · services and competitors.
   await expect(page).toHaveURL(/\/signup\/services$/);
   await page.waitForLoadState('networkidle');
-  const services = page.getByLabel('Your services', { exact: true });
+  const services = page.getByLabel('Your HVAC services', { exact: true });
   await services.fill('AC repair');
   await services.press('Enter');
+  // One-click HVAC suggestions: AC repair is already added, so it is no longer suggested.
+  await expect(page.getByRole('group', { name: 'Suggestions for Your HVAC services' }).getByRole('button', { name: '+ AC repair' })).toHaveCount(0);
   const own = page.getByLabel(/Keywords you want to rank for/);
   await own.fill('heat pump installation plano');
   await own.press('Enter');
@@ -353,11 +355,9 @@ test('a visitor signs up from the free report and lands on their own dashboard',
   await expect(page.getByRole('button', { name: 'Remove AC repair', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Remove Plano' })).toBeVisible();
   await page.waitForLoadState('networkidle');
-  // Product shop mode: product wording, no places; then back to services.
-  await page.getByText('An online shop').click();
-  await expect(page.getByLabel('Products and categories', { exact: true })).toBeVisible();
-  await expect(page.getByText('Places you serve')).toBeHidden();
-  await page.getByText('Visits, repairs or bookings in an area').click();
+  // HVAC companies only: no shop/product choice, HVAC services and places.
+  await expect(page.getByText('An online shop')).toHaveCount(0);
+  await expect(page.getByLabel('HVAC services', { exact: true })).toBeVisible();
   await expect(page.getByText('Places you serve')).toBeVisible();
   await page.locator('#all-keywords > summary').click();
   await expect(page.getByRole('heading', { name: 'Add words your customers use', level: 3 })).toBeVisible();

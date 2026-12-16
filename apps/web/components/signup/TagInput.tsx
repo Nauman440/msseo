@@ -7,7 +7,7 @@ import { SIGNUP_INPUT } from './styles';
  * "Type a place and press Enter" list (areas, services, competitors). Each value is
  * submitted as a hidden input named `name`; a typed value not yet added is kept too.
  */
-export function TagInput({ name, label, hint, placeholder, initial = [], optional = false }: { name: string; label: string; hint: string; placeholder: string; initial?: string[]; optional?: boolean }) {
+export function TagInput({ name, label, hint, placeholder, initial = [], optional = false, suggestions = [] }: { name: string; label: string; hint: string; placeholder: string; initial?: string[]; optional?: boolean; /** One-click values (e.g. common HVAC services); those already added are hidden. */ suggestions?: readonly string[] }) {
   const [tags, setTags] = useState<string[]>(initial);
   const [draft, setDraft] = useState('');
   const id = useId();
@@ -44,6 +44,17 @@ export function TagInput({ name, label, hint, placeholder, initial = [], optiona
             </li>
           ))}
         </ul>
+      )}
+      {suggestions.some((sg) => !tags.some((t) => t.toLowerCase() === sg.toLowerCase())) && (
+        <div className="mb-1 flex flex-wrap gap-2" aria-label={`Suggestions for ${label}`} role="group">
+          {suggestions
+            .filter((sg) => !tags.some((t) => t.toLowerCase() === sg.toLowerCase()))
+            .map((sg) => (
+              <button key={sg} type="button" onClick={() => add(sg)} className="rounded-full border border-border-strong bg-surface px-3 py-1 text-sm font-semibold text-ink-2 hover:border-ink-3 hover:text-ink">
+                + {sg}
+              </button>
+            ))}
+        </div>
       )}
       <input
         id={id}

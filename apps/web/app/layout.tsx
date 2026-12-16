@@ -10,7 +10,7 @@ const display = localFont({ src: './fonts/sora-latin.woff2', weight: '600 800', 
 
 export const metadata: Metadata = {
   title: { default: 'MSScore by Morosoft', template: '%s · MSScore' },
-  description: 'Free SEO audit: see what is costing you customers, and what to fix first.',
+  description: 'SEO for HVAC companies: see what is costing you calls, and what to fix first.',
   applicationName: 'MSScore',
   appleWebApp: { capable: true, title: 'MSScore', statusBarStyle: 'black-translucent' },
   icons: { apple: '/icons/apple-touch-icon.png' },

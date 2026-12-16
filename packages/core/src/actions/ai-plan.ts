@@ -172,9 +172,11 @@ export type PlanInput = { business: PlanBusiness; data: Record<string, unknown> 
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-/** Ecommerce for shops; a local service when places are served; otherwise mixed. */
-export const businessKindOf = (ws: Pick<KeywordWorkspace, 'businessType' | 'seeds'>): BusinessKind =>
-  ws.businessType === 'shop' ? 'ecommerce' : ws.seeds.locations.length ? 'local_service' : 'mixed';
+/** MSScore serves HVAC companies only: always a local service business (an area is served even when none is entered yet). */
+export function businessKindOf(ws: Pick<KeywordWorkspace, 'businessType' | 'seeds'>): BusinessKind {
+  void ws; // the signature is kept for callers; the kind no longer depends on the workspace
+  return 'local_service';
+}
 
 /** Everything the model needs, trimmed so the request stays small (lists are capped, best first). */
 export function buildPlanInput(args: {
@@ -730,7 +732,7 @@ export async function writeAiPlan(
   ensureMetaBatches(raw, pageMeta, pages);
   const topUp = topUpCandidates({ report: args.report, extras: args.extras, prompts: questions, domain: args.domain, kind: b.businessType });
   const checked = checkPlan(raw, b, pages, topUp, { issues, needsDeveloper, questions: questions.length });
-  shapeMonthOne(checked.plan, { pageMeta, pages, topUp, mapping: args.mapping }, checked.notes);
+  shapeMonthOne(checked.plan, { pageMeta, pages, topUp, mapping: args.mapping, report: args.report }, checked.notes);
   if (settled.kept || settled.review.length || settled.fixed) checked.notes.unshift(`Titles and descriptions: ${settled.kept} good current one(s) kept instead of a draft, ${settled.fixed} draft(s) fixed on a second try, ${settled.review.length} left as they are for a person to review.`);
   if (own.dropped.length) checked.notes.unshift(`Left out ${own.dropped.length} AI question(s) that are not about this website (e.g. "${own.dropped[0]}").`);
   const validation = validatePlan(checked.plan, { issues, needsDeveloper, pages, capacity: b.capacity, banned: b.bannedWords ?? [], pageMeta, listedUrls: listed.urls, metaReview: settled.review });

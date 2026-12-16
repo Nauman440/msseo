@@ -16,20 +16,20 @@ import { SITE_DESCRIPTION, SITE_URL } from '@/lib/site';
 /** Public landing page (design: Homepage-html/Main.dc.html). The only indexable page. */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { absolute: 'Free SEO Audit Tool: Check Your Site in a Minute | MSScore' },
+  title: { absolute: 'HVAC SEO: Free Audit for HVAC Company Websites | MSScore' },
   description:
-    'Free SEO audit by Morosoft: check technical SEO, on-page SEO, speed, mobile and AI search readiness. Get a health score and a clear list of what to fix first.',
+    'Free SEO audit for HVAC companies: see why homeowners searching for AC repair, furnace and heat pump service find your competitors, and what to fix first.',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   openGraph: {
     type: 'website',
     url: '/',
     siteName: 'MSScore by Morosoft',
-    title: 'Free SEO Audit Tool | MSScore by Morosoft',
+    title: 'HVAC SEO Audit | MSScore by Morosoft',
     description: SITE_DESCRIPTION,
     locale: 'en_US',
   },
-  twitter: { card: 'summary_large_image', title: 'Free SEO Audit Tool | MSScore by Morosoft', description: SITE_DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: 'HVAC SEO Audit | MSScore by Morosoft', description: SITE_DESCRIPTION },
 };
 
 export default function LandingPage() {

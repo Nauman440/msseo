@@ -321,7 +321,7 @@ async function job(domain: string, by: string, opts: { scheduled?: boolean; only
       altDrafts: new Map((alt?.drafts ?? []).map((d) => [d.src, d.alt])),
       ai,
       draftAlt: ai ? async (list) => {
-        const r = await draftAltTexts(ai, list, kw.businessType === 'shop' ? 'online shop' : 'service business');
+        const r = await draftAltTexts(ai, list, kw.businessType === 'shop' ? 'online shop' : 'local HVAC company');
         altTokens += r.tokens;
         return r.drafts.map((d) => ({ src: d.src, alt: d.alt }));
       } : undefined,

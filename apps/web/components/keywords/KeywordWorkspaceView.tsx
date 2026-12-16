@@ -75,7 +75,7 @@ export function KeywordWorkspaceView({ ws, audience, base, state, mappedTopics }
               <p className="max-w-2xl text-sm text-ink-2">
                 Autopilot starts from these. If something is wrong or missing, fix it and save; the next update uses your changes{audience === 'customer' ? '' : ' (or press “Check for new keywords now”)'}.
               </p>
-              <SeedsForm domain={ws.domain} businessType={ws.businessType ?? 'services'} country={ws.country} language={ws.language} seeds={ws.seeds} />
+              <SeedsForm domain={ws.domain} country={ws.country} language={ws.language} seeds={ws.seeds} />
               {audience === 'team' && (
                 <p className="border-t border-border pt-4 text-[13px] text-ink-3">
                   {'Research: the site’s rankings, the keyword gap with up to 3 competitors, local keyword ideas, Google suggestions and Search Console (when connected), then metrics for new keywords, cleaning and the focus list (best 20 per service), then topics (one Google check for each of the top 60, ≈ $0.002, cached). First run about $0.15–0.30; sources fetched in the last 7 days are reused.'}

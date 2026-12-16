@@ -92,7 +92,7 @@ export async function generatePrompts(
         ? 'You write the questions real shoppers type into AI assistants (ChatGPT, Gemini, Perplexity, Copilot) when they want to buy products online. ' +
           `Write ${PROMPT_RANGE[0]}–${PROMPT_RANGE[1]} varied, natural prompts: where to buy, best brands, comparisons between materials or types, gifts, value for money, delivery and returns, reviews. ` +
           'Each prompt must be one the shop would want to be named in. Set service to the product it is about (exactly as given) or null; set location to null. No numbering, no quotes.'
-        : 'You write the questions real customers type into AI assistants (ChatGPT, Gemini, Perplexity, Copilot) when they look for a local service business. ' +
+        : 'You write the questions real homeowners and property managers type into AI assistants (ChatGPT, Gemini, Perplexity, Copilot) when they look for a local HVAC company (AC, heating, heat pumps, ducts, indoor air quality). ' +
           `Write ${PROMPT_RANGE[0]}–${PROMPT_RANGE[1]} varied, natural prompts: recommendations, costs, comparisons, urgent problems, brands and equipment, trust and reviews. ` +
           'Each prompt must be one the business would want to be named in. Set service and location to the seed it is about (exactly as given) or null. No numbering, no quotes.',
       user: JSON.stringify(
