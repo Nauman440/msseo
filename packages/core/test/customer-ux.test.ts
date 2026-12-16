@@ -22,8 +22,10 @@ describe('research inputs read from a website\'s own pages', () => {
       page('https://x.com/about/', 'About us', 'about'),
     ], null);
     expect(service).toEqual({ services: ['Ac repair', 'Furnace repair'], locations: ['Dallas', 'Plano'], businessType: 'services' });
+    // HVAC companies only: a site is never a shop, and one whose pages name no service starts from the core HVAC services.
     const shop = seedsFromPagesHeuristic([page('https://s.com/linen/', 'Linen Bedding', 'category', { schemaTypes: ['ItemList'] })], null);
-    expect(shop).toMatchObject({ services: ['Linen bedding'], locations: [], businessType: 'shop' });
+    expect(shop).toMatchObject({ services: ['Linen bedding'], businessType: 'services' });
+    expect(seedsFromPagesHeuristic([page('https://x.com/', 'Welcome', 'home')], null).services).toEqual(['AC repair', 'AC installation', 'Furnace repair', 'Heat pump installation', 'HVAC maintenance']);
   });
 
   it('uses the AI answer when there is one, and falls back on errors', async () => {

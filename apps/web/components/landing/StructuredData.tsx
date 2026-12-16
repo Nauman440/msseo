@@ -36,7 +36,8 @@ export function StructuredData() {
         url: `${SITE_URL}/`,
         description: SITE_DESCRIPTION,
         applicationCategory: 'BusinessApplication',
-        applicationSubCategory: 'SEO audit tool',
+        applicationSubCategory: 'SEO audit tool for HVAC companies',
+        audience: { '@type': 'BusinessAudience', name: 'HVAC companies' },
         operatingSystem: 'Web browser',
         publisher: { '@id': org },
         // Only the free audit is offered today; paid plans are marked "Coming soon".

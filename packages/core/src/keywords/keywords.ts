@@ -20,8 +20,16 @@ export const REUSE_DAYS = 7;
 const LOCAL_VARIANTS = 15;
 export const SEED_LIMITS = { services: 12, locations: 10, brands: 10, extra: 30 } as const;
 
+/**
+ * MSScore serves HVAC companies only: every workspace is a services business, whatever an older
+ * saved workspace or a caller says. Applied when a workspace is read and when one is created.
+ */
+export function asHvacWorkspace(ws: KeywordWorkspace): KeywordWorkspace {
+  return ws.businessType === 'services' ? ws : { ...ws, businessType: 'services' };
+}
+
 export function emptyKeywordWorkspace(domain: string, init: Partial<Pick<KeywordWorkspace, 'country' | 'language' | 'businessType'>> & { seeds?: Partial<KeywordSeeds> } = {}): KeywordWorkspace {
-  const businessType: BusinessType = init.businessType === 'shop' ? 'shop' : 'services';
+  const businessType: BusinessType = 'services';
   const country = (COMPETITOR_COUNTRIES as readonly string[]).includes(init.country ?? '') ? init.country! : 'United States';
   const language = init.language && init.language in COMPETITOR_LANGUAGES ? init.language : 'en';
   const clip = (l: string[] | undefined, n: number) => [...new Set((l ?? []).map((s) => s.trim()).filter(Boolean))].slice(0, n);
@@ -32,7 +40,7 @@ export function emptyKeywordWorkspace(domain: string, init: Partial<Pick<Keyword
     language,
     seeds: {
       services: clip(init.seeds?.services, SEED_LIMITS.services),
-      locations: businessType === 'shop' ? [] : clip(init.seeds?.locations, SEED_LIMITS.locations),
+      locations: clip(init.seeds?.locations, SEED_LIMITS.locations),
       brands: clip(init.seeds?.brands, SEED_LIMITS.brands),
       extra: clip(init.seeds?.extra, SEED_LIMITS.extra),
     },
@@ -45,7 +53,6 @@ export function emptyKeywordWorkspace(domain: string, init: Partial<Pick<Keyword
   };
 }
 
-const HVAC = /\b(ac|a\/c|hvac|air condition\w*|furnace|heat\w*|cooling|duct\w*|boiler|mini split)\b/i;
 /** Services people book a visit for (repairs, installs, call-outs), as opposed to products. */
 const TRADE = /\b(repairs?|install\w*|replacement|maintenance|service|servicing|cleaning|plumb\w*|electric\w*|roof\w*|lock\w*|pest|removals?|hvac|ac|furnace|boiler|heating|drain\w*|tune up|inspection|fitting|fitters?|landscaping|painting|decorating)\b/;
 const SYMPTOMS = ['ac not cooling', 'ac blowing warm air', 'furnace not turning on', 'heat pump not heating', 'ac leaking water', 'ac making noise', 'no heat in house', 'ac frozen coil'];
@@ -71,7 +78,8 @@ export function buildSeeds(seeds: KeywordSeeds, businessType: BusinessType = 'se
     for (const l of places) out.push(`${s} ${l}`, `best ${s} ${l}`, ...(trade ? [`${s} company ${l}`] : []));
     for (const b of seeds.brands.map(normTerm).filter(Boolean)) out.push(`${b} ${s}`);
   }
-  if (services.some((s) => HVAC.test(s))) out.push(...SYMPTOMS);
+  // Every customer is an HVAC company, so the symptom searches homeowners type always apply.
+  if (services.length) out.push(...SYMPTOMS);
   out.push(...seeds.extra.map(normTerm));
   return [...new Set(out)].filter(validKeyword).slice(0, 300);
 }

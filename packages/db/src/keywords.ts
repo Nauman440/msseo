@@ -1,10 +1,10 @@
-import type { KeywordWorkspace } from '@seo/core';
+import { asHvacWorkspace, type KeywordWorkspace } from '@seo/core';
 import { prisma, type Prisma } from './client';
 
 /** Module 4 workspaces in Postgres (one JSON document per website). */
 export async function getKeywordWorkspace(domain: string): Promise<KeywordWorkspace | null> {
   const row = await prisma.keywordWorkspace.findUnique({ where: { domain } });
-  return row ? (row.data as unknown as KeywordWorkspace) : null;
+  return row ? asHvacWorkspace(row.data as unknown as KeywordWorkspace) : null;
 }
 
 export async function saveKeywordWorkspace(ws: KeywordWorkspace): Promise<void> {

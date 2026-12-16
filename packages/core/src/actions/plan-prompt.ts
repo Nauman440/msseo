@@ -1,3 +1,4 @@
+import { INDUSTRY_CONTEXT } from '../industry';
 import { z } from 'zod';
 import type { KeywordWorkspace } from '../keywords/types';
 import type { MappingWorkspace } from '../mapping/mapping';
@@ -199,12 +200,13 @@ function softwareCanBase(platform: PlanPlatform, connected: boolean): string {
   return 'the website is not connected yet: software drafts titles, metas, H1s, alt text, schema (JSON-LD for an app embed or plugin) and redirects, and the team or the client applies them in the CMS editor';
 }
 
-const KIND_TEXT = { ecommerce: 'ecommerce', local_service: 'local_service', local_shop: 'local_shop', b2b: 'b2b', mixed: 'b2b (services, no fixed area)' } as const;
+const KIND_TEXT = { ecommerce: 'ecommerce', local_service: 'local_service (HVAC company)', local_shop: 'local_shop', b2b: 'b2b', mixed: 'b2b (services, no fixed area)' } as const;
 
 export function businessBlock(b: PlanBusiness, extra: { platform: PlanPlatform; suffix: string | null; software: string }): string {
   const c = b.capacity;
   return [
     `Domain: ${b.domain} | Platform: ${extra.platform} | Type: ${KIND_TEXT[b.businessType]}`,
+    `Industry: ${INDUSTRY_CONTEXT}`,
     `Sells: ${b.sells.slice(0, 12).join(', ') || 'no data'}${b.brands.length ? ` (brands: ${b.brands.slice(0, 8).join(', ')})` : ''} | Area: ${b.where || 'no data'} | Priorities: ${b.priorities.slice(0, 3).join(', ') || 'no data'}`,
     `Busy seasons: ${b.seasonalPeaks.join('; ') || 'no data'} | Never claim: ${b.bannedWords?.length ? b.bannedWords.join(', ') : 'none given'}`,
     `Start date: ${b.startDate} | Monthly capacity: ${c.automatic} automatic changes, ${c.newPages} new pages, ${c.articles} articles${c.outreach ? ', outreach done by the SEO team' : ', outreach by the client with templates'}`,

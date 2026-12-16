@@ -89,7 +89,8 @@ describe('6-month plan in one call (plan prompt)', () => {
     const { system, user } = calls[0]!;
     expect(system).toContain(PLAN_PROMPT_RULES);
     expect(system).toContain('Aim for 20 tasks a month');
-    expect(user).toContain('Domain: petbox.co.uk | Platform: Shopify | Type: ecommerce');
+    expect(user).toContain('Domain: petbox.co.uk | Platform: Shopify | Type: local_service (HVAC company)');
+    expect(user).toContain('Industry: The business is a local HVAC company');
     expect(user).toContain('CMS title suffix: " | PetBox"');
     expect(user).toContain('Start date: 2026-12-01 | Monthly capacity: 40 automatic changes, 4 new pages, 4 articles');
     expect(user).toContain('through the Shopify connection');

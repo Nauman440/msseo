@@ -1,12 +1,15 @@
 import { z } from 'zod';
 import type { OpenAiClient } from '../providers/openai';
 import type { ReportPage } from '../types';
+import { DEFAULT_HVAC_SERVICES } from '../industry';
 import type { BusinessType } from './types';
 
 /**
  * Research inputs for a website the customer added after sign-up: its services and places come from
  * its own audited pages (titles and H1s), never from the first website's onboarding answers. OpenAI
  * reads the page titles when it is set up; otherwise service and place pages are read directly.
+ * MSScore serves HVAC companies only, so the business type is always "services" and a site whose
+ * pages name no service starts from the core HVAC services.
  */
 export type SiteSeeds = { services: string[]; locations: string[]; businessType: BusinessType; tokens: number };
 
@@ -26,7 +29,6 @@ export function splitServicePlace(text: string, brand: string | null): { service
 }
 
 export function seedsFromPagesHeuristic(pages: ReportPage[], brand: string | null): Omit<SiteSeeds, 'tokens'> {
-  const shop = pages.some((p) => /product|category/.test(p.pageType ?? '') || p.schemaTypes.some((t) => /^(Product|Offer|ItemList)$/.test(t)));
   const services = new Map<string, number>();
   const places = new Map<string, number>();
   for (const p of pages.filter((x) => /^(service|location|service_location|category|other)$/.test(x.pageType ?? ''))) {
@@ -35,20 +37,20 @@ export function seedsFromPagesHeuristic(pages: ReportPage[], brand: string | nul
     if (r.place) places.set(r.place, (places.get(r.place) ?? 0) + 1);
   }
   const top = (m: Map<string, number>, n: number) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([k]) => k);
-  return { services: top(services, 8), locations: shop ? [] : top(places, 5), businessType: shop ? 'shop' : 'services' };
+  const found = top(services, 8);
+  return { services: found.length ? found : [...DEFAULT_HVAC_SERVICES], locations: top(places, 5), businessType: 'services' };
 }
 
 const schema = {
   type: 'object',
   additionalProperties: false,
-  required: ['businessType', 'services', 'places'],
+  required: ['services', 'places'],
   properties: {
-    businessType: { type: 'string', enum: ['services', 'shop'] },
     services: { type: 'array', items: { type: 'string' } },
     places: { type: 'array', items: { type: 'string' } },
   },
 };
-const parse = z.object({ businessType: z.enum(['services', 'shop']), services: z.array(z.string()), places: z.array(z.string()) });
+const parse = z.object({ services: z.array(z.string()), places: z.array(z.string()) });
 
 export async function seedsFromPages(pages: ReportPage[], ai: OpenAiClient | null, brand: string | null): Promise<SiteSeeds> {
   const plain = seedsFromPagesHeuristic(pages, brand);
@@ -57,9 +59,9 @@ export async function seedsFromPages(pages: ReportPage[], ai: OpenAiClient | nul
     const r = await ai.generateJson({
       name: 'site_seeds',
       system:
-        'From a website\'s page titles and H1s, list what the business sells and where. "services": 3–8 short service or product category names as customers search for them ' +
-        '(e.g. "AC repair", "furnace installation", "linen bedding"), no brand names, no places. "places": the cities or areas it serves (empty for online shops). ' +
-        '"businessType": "shop" when it sells products online, else "services". Only use what the titles show.',
+        'This is an HVAC company\'s website. From its page titles and H1s, list the HVAC services it offers and where. "services": 3–8 short HVAC service names as homeowners search for them ' +
+        '(e.g. "AC repair", "furnace installation", "heat pump replacement", "duct cleaning"), no brand names, no places, nothing outside heating, cooling, ventilation, ' +
+        'water heaters and indoor air quality. "places": the cities or areas it serves. Only use what the titles show.',
       user: JSON.stringify({ brand, pages: pages.slice(0, 30).map((p) => ({ url: p.url, title: p.title, h1: p.h1, type: p.pageType })) }),
       jsonSchema: schema,
       parse,
@@ -69,7 +71,7 @@ export async function seedsFromPages(pages: ReportPage[], ai: OpenAiClient | nul
     const clean = (xs: string[], n: number) => [...new Set(xs.map(tidy).filter((x) => x.length >= 2 && x.length <= 60))].slice(0, n);
     const services = clean(r.data.services, 8);
     return services.length
-      ? { services, locations: r.data.businessType === 'shop' ? [] : clean(r.data.places, 5), businessType: r.data.businessType, tokens: r.tokens }
+      ? { services, locations: clean(r.data.places, 5), businessType: 'services', tokens: r.tokens }
       : { ...plain, tokens: r.tokens };
   } catch {
     return { ...plain, tokens: 0 };

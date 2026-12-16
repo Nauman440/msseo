@@ -3,10 +3,10 @@ import { Check, IconTile, type IconName } from './icons';
 import { Chip, Container, Panel, Section, SectionHeader } from './primitives';
 
 const PROBLEMS: { icon: IconName; title: string; body: string; cost: string }[] = [
-  { icon: 'search', title: 'Google cannot find your key pages', body: 'Broken pages, blocked files and missing sitemaps hide your services from search.', cost: 'People searching for you never see you.' },
+  { icon: 'search', title: 'Google cannot find your key pages', body: 'Broken pages, blocked files and missing sitemaps hide your AC, heating and service-area pages from search.', cost: 'People searching for you never see you.' },
   { icon: 'lines', title: 'Your listing does not earn the click', body: 'Missing or weak titles and descriptions make your result easy to skip.', cost: 'You show up, but they click someone else.' },
-  { icon: 'bolt', title: 'Your site is slow on phones', body: 'Heavy images and scripts make mobile visitors wait.', cost: 'Visitors leave before they call.' },
-  { icon: 'chat', title: 'AI assistants do not mention you', body: 'ChatGPT and Google AI answers pick businesses with clear, trusted information.', cost: 'AI recommends your competitor.' },
+  { icon: 'bolt', title: 'Your site is slow on phones', body: 'Homeowners with a broken AC search on their phone. Heavy pages make them wait.', cost: 'They call the next HVAC company instead.' },
+  { icon: 'chat', title: 'AI assistants do not mention you', body: 'When someone asks ChatGPT for the best HVAC company nearby, it picks businesses with clear, trusted information.', cost: 'AI recommends your competitor.' },
 ];
 
 const INCLUDED = [
@@ -25,8 +25,8 @@ export function Problem() {
         <Container className="flex flex-col gap-9">
           <SectionHeader
             eyebrow="The problem"
-            title="Your website may be sending customers to your competitors"
-            intro="Most business owners never find out, because nobody checks. These four problems are the most common."
+            title="Your website may be sending HVAC calls to your competitors"
+            intro="Most HVAC owners never find out, because nobody checks. These four problems are the most common on HVAC websites."
           />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PROBLEMS.map((p) => (

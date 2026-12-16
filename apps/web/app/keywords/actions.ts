@@ -69,14 +69,15 @@ export async function saveKeywordSeedsAction(rawDomain: string, _prev: KeywordSt
   const language = String(form.get('language') ?? '');
   if (!(COMPETITOR_COUNTRIES as readonly string[]).includes(country)) return { error: 'Choose a country from the list.' };
   if (!(language in COMPETITOR_LANGUAGES)) return { error: 'Choose a language from the list.' };
-  const businessType = form.get('businessType') === 'shop' ? 'shop' : 'services';
+  // HVAC companies only: always a services business.
+  const businessType = 'services' as const;
   const seeds = {
     services: list(form, 'services', SEED_LIMITS.services),
-    locations: businessType === 'shop' ? [] : list(form, 'locations', SEED_LIMITS.locations),
+    locations: list(form, 'locations', SEED_LIMITS.locations),
     brands: list(form, 'brands', SEED_LIMITS.brands),
     extra: list(form, 'extra', SEED_LIMITS.extra),
   };
-  if (!seeds.services.length) return { error: businessType === 'shop' ? 'Add at least one product or category (press Enter after each).' : 'Add at least one service (press Enter after each).' };
+  if (!seeds.services.length) return { error: 'Add at least one HVAC service (press Enter after each).' };
   const ws = await getKeywordWorkspace(domain);
   await saveKeywordWorkspace({ ...ws, businessType, country, language, seeds });
   pathsFor(domain);

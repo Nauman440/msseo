@@ -48,7 +48,9 @@ describe('keyword research', () => {
   it('builds seeds from services, places, brands and HVAC symptoms', () => {
     const seeds = buildSeeds({ services: ['AC Repair'], locations: ['Dallas'], brands: ['Trane'], extra: ['ductless mini split'] });
     expect(seeds).toEqual(expect.arrayContaining(['ac repair', 'ac repair near me', 'emergency ac repair', 'ac repair dallas', 'best ac repair dallas', 'trane ac repair', 'ac not cooling', 'ductless mini split']));
-    expect(buildSeeds({ services: ['Plumbing'], locations: [], brands: [], extra: [] })).not.toContain('ac not cooling');
+    // HVAC companies only: the symptom searches are added whatever the services are called.
+    expect(buildSeeds({ services: ['Heating'], locations: [], brands: [], extra: [] })).toContain('ac not cooling');
+    expect(buildSeeds({ services: [], locations: [], brands: [], extra: [] })).not.toContain('ac not cooling');
   });
 
   it('cleaning rules: jobs, free, DIY, other cities and rival brands; keeps free estimates', () => {

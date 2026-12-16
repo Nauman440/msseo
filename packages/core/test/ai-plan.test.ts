@@ -69,7 +69,7 @@ describe('AI action plan', () => {
     const out = applyAiPlan(ws, checkPlan(plan({ months: [{ month: 2, theme: 'Pages', goal: 'g', tasks: [t('2.1', { week: 3 })] }] }), shop), { model: 'm', tokens: 10, business }, { newId, now: new Date('2026-12-01T00:00:00Z') });
     expect(out.actions.map((a) => a.id)).toEqual(['old', 'id2', 'id3']);
     expect(out.actions.find((a) => a.plan?.month === 2)).toMatchObject({ bucket: 'd60', bucketLocked: true, approval: 'client', owner: 'Automatic (after approval)', dueDate: '2027-01-19', plan: { month: 2, week: 3, doer: 'automatic', successCheck: 'Clicks up' } });
-    expect(out.aiPlan).toMatchObject({ id: 'id1', tier: 'autopilot', businessType: 'ecommerce', months: [{ month: 1 }, { month: 2, theme: 'Pages' }, { month: 3 }, { month: 4 }, { month: 5 }, { month: 6 }] });
+    expect(out.aiPlan).toMatchObject({ id: 'id1', tier: 'autopilot', businessType: 'local_service', months: [{ month: 1 }, { month: 2, theme: 'Pages' }, { month: 3 }, { month: 4 }, { month: 5 }, { month: 6 }] });
   });
 
   it('describes the business from the keyword workspace', () => {

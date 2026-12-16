@@ -49,7 +49,7 @@ export async function writeDrafts(
   const { data, tokens } = await ai.generateJson({
     name: 'page_drafts',
     system:
-      'You write on-page SEO copy for a small local business website. For each page write: a title tag (50–60 characters, primary keyword near the start, ' +
+      'You write on-page SEO copy for a small local HVAC company website (heating, cooling and air conditioning). For each page write: a title tag (50–60 characters, primary keyword near the start, ' +
       'ends with " | <brand>" when it fits), one H1 (natural, includes the primary keyword) and a meta description (140–160 characters, includes the primary ' +
       'keyword, a clear benefit and a call to action). Mention the place only when given. Plain English, no prices or claims you cannot know, no quotes or emojis. ' +
       'Return one entry per id, exactly as given.',

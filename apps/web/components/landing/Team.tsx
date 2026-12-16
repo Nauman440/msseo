@@ -3,7 +3,7 @@ import { Check, IconTile, type IconName } from './icons';
 import { Container, CtaLink, Panel, Section, SectionHeader } from './primitives';
 
 const ROLES: { icon: IconName; title: string; body: string; plan: string }[] = [
-  { icon: 'users', title: 'Customer success manager', body: 'One person who knows your business, helps you get set up and answers your questions.', plan: 'All plans' },
+  { icon: 'users', title: 'Customer success manager', body: 'One person who knows HVAC marketing, helps you get set up and answers your questions.', plan: 'All plans' },
   { icon: 'search', title: 'SEO specialists', body: 'Review your strategy and roadmap, and check risky changes before they reach you for approval.', plan: 'Growth and above' },
   { icon: 'pen', title: 'Content editors', body: 'Edit every page and answer so it is accurate and sounds like your business.', plan: 'Growth and above' },
   { icon: 'code', title: 'Developers', body: 'Handle the technical fixes that need hands-on work, such as speed and site structure.', plan: 'Full SEO package' },
@@ -21,7 +21,7 @@ export function Team() {
           soon
           eyebrow="Your team"
           title="A full team behind your growth, not just software"
-          intro="The tool does the heavy lifting. Real people make sure it is right for your business."
+          intro="The tool does the heavy lifting. Real people who know the HVAC trade make sure it is right for your company."
         />
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {ROLES.map((r) => (

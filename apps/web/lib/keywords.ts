@@ -2,7 +2,7 @@ import 'server-only';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { addKeywords, cleanKeywords, clusterKeywords, COMPETITOR_COUNTRIES, emptyKeywordWorkspace, gscSearchAnalytics, KEYWORD_QUALITY_VERSION, matchGscProperties, normDomain, siteVocabulary, type GscQuery, type KeywordClient, type KeywordWorkspace } from '@seo/core';
+import { addKeywords, asHvacWorkspace, cleanKeywords, clusterKeywords, COMPETITOR_COUNTRIES, emptyKeywordWorkspace, gscSearchAnalytics, KEYWORD_QUALITY_VERSION, matchGscProperties, normDomain, siteVocabulary, type GscQuery, type KeywordClient, type KeywordWorkspace } from '@seo/core';
 import { accountSites, domainOf, listAccounts, type Account, siteProfile } from './accounts';
 import { usingDatabase } from './audit-store';
 import { getSavedWorkspace } from './competitors';
@@ -28,7 +28,7 @@ export async function getKeywordWorkspace(rawDomain: string): Promise<KeywordWor
     if (saved) return saved;
   } else {
     try {
-      return JSON.parse(await readFile(file(domain), 'utf8')) as KeywordWorkspace;
+      return asHvacWorkspace(JSON.parse(await readFile(file(domain), 'utf8')) as KeywordWorkspace);
     } catch {
       // no saved workspace yet
     }

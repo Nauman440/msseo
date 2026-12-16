@@ -1,3 +1,4 @@
+import { INDUSTRY } from '../industry';
 import { z } from 'zod';
 import type { OpenAiClient } from '../providers/openai';
 import type { BusinessProfile } from './quality';
@@ -41,7 +42,7 @@ export async function draftMeta(ai: OpenAiClient, pages: MetaAsk[], profile: Bus
   const r = await ai.generateJson({
     name: 'page_meta',
     system:
-      `You write SEO titles and meta descriptions for ${profile.name}. ${RULES_META} ` +
+      `You write SEO titles and meta descriptions for ${profile.name}, ${INDUSTRY.company}. ${RULES_META} ` +
       (suffix ? `The site adds "${suffix}" after every title automatically: do not repeat it, and count it in the 50–60. ` : 'Write the full title as it should appear. ') +
       'Only write the fields asked for; return "" for the others. When problems of an earlier draft are listed, fix every one.' +
       (profile.bannedWords.length ? ` Never use: ${profile.bannedWords.join(', ')}.` : ''),
@@ -76,7 +77,7 @@ export async function draftBlock(ai: OpenAiClient, p: { kind: 'answer' | 'faq'; 
   const r = await ai.generateJson({
     name: 'content_block',
     system:
-      `You write short, factual page blocks for ${profile.name}. Use ONLY facts in the page text or the profile; never invent numbers, prices, years, certifications or results. ` +
+      `You write short, factual page blocks for ${profile.name}, ${INDUSTRY.company}. Use ONLY facts in the page text or the profile; never invent numbers, prices, years, certifications or results. ` +
       'No guarantees, medical or legal claims, no competitor names, plain English. ' +
       (p.kind === 'answer'
         ? 'Write "answer": a direct answer of 40–80 words (about 50 is best) to the question the page answers (what the business does here, for whom, where). Return faq as [].'
@@ -100,7 +101,7 @@ export async function draftH1(ai: OpenAiClient, pages: { url: string; name: stri
   const r = await ai.generateJson({
     name: 'page_h1',
     system:
-      `You write the main heading (H1) of web pages for ${profile.name}. Each H1 is 20–65 characters, says plainly what the page offers, ` +
+      `You write the main heading (H1) of web pages for ${profile.name}, ${INDUSTRY.company}. Each H1 is 20–65 characters, says plainly what the page offers, ` +
       'starts with or contains the main keyword (natural wording, no stuffing), is not just the business name, has no "|" or emoji, ' +
       'and differs from the title tag. Use only facts on the page; no guarantees, medical or legal claims, no competitor names. ' +
       'When problems of an earlier draft are listed, fix every one.' + (profile.bannedWords.length ? ` Never use: ${profile.bannedWords.join(', ')}.` : ''),
@@ -135,7 +136,7 @@ export async function draftSection(ai: OpenAiClient, p: { task: string; kind: 's
   const r = await ai.generateJson({
     name: 'page_section',
     system:
-      `You write one new section for a page of ${profile.name}, for what this task asks: "${p.task}". Use ONLY facts in the page text or the profile; never invent numbers, prices, years, certifications, clients, reviews or results. ` +
+      `You write one new section for a page of ${profile.name}, ${INDUSTRY.company}, for what this task asks: "${p.task}". Use ONLY facts in the page text or the profile; never invent numbers, prices, years, certifications, clients, reviews or results. ` +
       'Plain English, no guarantees, medical or legal claims, no competitor names. A short H2 "heading" (3–8 words), 1–3 "paragraphs" (60–200 words in total), up to 6 "bullets" (or []). ' +
       (p.kind === 'comparison_table'
         ? 'Also a comparison "table" with 2–5 columns and 3–8 rows built only from the page text (e.g. services compared by what they cover); headers are the first row.'
@@ -179,7 +180,7 @@ export async function draftPage(ai: OpenAiClient, p: { task: string; mainKeyword
   const r = await ai.generateJson({
     name: 'new_page',
     system:
-      `You write a new ${p.pageType || 'service'} page for ${profile.name}, for this plan task: "${p.task}". Main keyword: "${p.mainKeyword}". ` +
+      `You write a new ${p.pageType || 'service'} page for ${profile.name}, ${INDUSTRY.company}, for this plan task: "${p.task}". Main keyword: "${p.mainKeyword}". ` +
       'Use ONLY facts in the site text or the profile; never invent numbers, prices, years, certifications, clients, reviews or results. Plain English, no guarantees, medical or legal claims, no competitor names. ' +
       `"h1": the page's main heading with the main keyword (15–70 characters). "metaTitle": 50–60 characters${p.suffix ? ` including the site suffix "${p.suffix}"` : ''}, main keyword near the start. ` +
       '"metaDescription": 140–155 characters, complete sentences, a benefit and a call to action. "intro": 40–60 words that answer what the page offers, for whom and where. ' +

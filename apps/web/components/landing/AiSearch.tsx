@@ -40,8 +40,8 @@ export function AiSearch() {
       <Container className="flex flex-col gap-8">
         <SectionHeader
           soon
-          title="How your business appears in AI answers will change"
-          intro="More customers now ask ChatGPT, Gemini and Google AI Overviews for a recommendation. We make your business easier for them to find, trust and mention."
+          title="How your HVAC company appears in AI answers will change"
+          intro="More homeowners now ask ChatGPT, Gemini and Google AI Overviews which HVAC company to call. We make yours easier for them to find, trust and mention."
         />
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <Exchange after={false} />

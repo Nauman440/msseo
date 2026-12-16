@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 /** Every page must render without errors or sideways scroll on desktop and mobile (§9.5). */
 const ROUTES = [
-  { path: '/', heading: /Get more customers from Google/i },
+  { path: '/', heading: /Get more HVAC calls from Google/i },
   { path: '/privacy', heading: 'Privacy Policy' },
-  { path: '/free', heading: 'See what is holding your website back' },
+  { path: '/free', heading: 'See what is holding your HVAC website back' },
   { path: '/terms', heading: 'Terms of Service' },
   { path: '/dashboard', heading: 'Dashboard' },
   { path: '/audits/demo', heading: 'summitairhvac.com' },
@@ -31,7 +31,7 @@ const ROUTES = [
   { path: '/monitor/example.com/report?month=2026-10', heading: 'October 2026' },
   { path: '/settings/account', heading: 'Your account' },
   { path: '/signup', heading: 'Choose your plan' },
-  { path: '/signup/account?plan=growth', heading: "Let's get you more customers" },
+  { path: '/signup/account?plan=growth', heading: "Let's get your HVAC company more calls" },
   { path: '/audits/demo/print', heading: 'Summit Air Heating & Cooling' },
   { path: '/dev/components', heading: 'Components' },
 ];

@@ -22,7 +22,7 @@ export async function runAltText(rawDomain: string, by: 'team' | 'customer'): Pr
   const pages = await fetchPageContents(urls);
   const missing = imagesMissingAlt(pages);
   const openai = providerConfig().env?.openai;
-  const r = await draftAltTexts(openai ? createOpenAiClient(openai) : null, missing, kw.businessType === 'shop' ? 'online shop' : 'local service business');
+  const r = await draftAltTexts(openai ? createOpenAiClient(openai) : null, missing, kw.businessType === 'shop' ? 'online shop' : 'local HVAC company');
   const doc: AltTextDoc = { domain, runAt: new Date().toISOString(), pagesChecked: pages.length, missing: missing.length, drafts: r.drafts, tokens: r.tokens };
   await saveDoc(KIND, domain, doc);
   if (r.tokens) await logUsage('openai', r.tokens);
