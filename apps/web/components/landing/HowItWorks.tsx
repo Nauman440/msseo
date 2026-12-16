@@ -1,7 +1,7 @@
 import { ComingSoon, Container, CtaBlock, Panel, Section, SectionHeader } from './primitives';
 
 const STEPS = [
-  { n: 1, time: 'A few minutes', title: 'Run your free audit', body: 'Enter your website and get a health score with your top issues, ranked by what matters most.' },
+  { n: 1, time: 'A few minutes', title: 'Run your free audit', body: 'Enter your HVAC company\'s website and get a health score with your top issues, ranked by what costs you the most calls.' },
   { n: 2, time: 'A few minutes', title: 'Approve the fixes', body: 'We prepare each change. You see the before and after, then approve one or all of them.', soon: true },
   { n: 3, time: 'Every week', title: 'Watch your results', body: 'We apply the changes, check them after 7, 14 and 28 days, and send you clear reports.', soon: true },
 ];
@@ -16,7 +16,7 @@ const FLOW = [
 const GUARDED = ['robots.txt', 'noindex and canonical tags', 'Deleting or redirecting pages', 'Publishing new pages', 'Site migrations'];
 
 const CHANGES = [
-  { type: 'Title tag', path: '/services/ac-repair/', before: 'AC Repair', after: 'AC Repair in Islamabad | 24 Hour Service' },
+  { type: 'Title tag', path: '/services/ac-repair/', before: 'AC Repair', after: 'AC Repair in Dallas | 24 Hour Service' },
   { type: 'Meta description', path: '/services/heat-pump/', before: '(missing)', after: 'Heat pump installation and repair by licensed technicians. Get a free quote today.' },
 ];
 

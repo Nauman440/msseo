@@ -18,7 +18,7 @@ const ALONE = [
 const WITH = [
   'Problems found in minutes, then checked every week',
   'Fixes prepared for you and applied after one click',
-  'Reports that show your clicks, calls and leads',
+  'Reports that show the calls and booked jobs you get from Google',
   'A real team behind you when you want to grow faster',
 ];
 

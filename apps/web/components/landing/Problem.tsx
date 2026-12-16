@@ -49,7 +49,7 @@ export function Problem() {
                 100% free
               </Chip>
               <h3 className="font-display text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-mist sm:text-[30px]">
-                Your free audit shows you exactly what to fix
+                Your free audit shows you exactly what to fix on your HVAC website
               </h3>
               <ul className="grid grid-cols-1 gap-x-[22px] gap-y-3 sm:grid-cols-2">
                 {INCLUDED.map((t) => (
@@ -61,7 +61,7 @@ export function Problem() {
               </ul>
             </div>
             <div className="flex min-w-0 flex-[0.8_1_260px] flex-col gap-2.5 rounded-card border border-night-line bg-night-2 p-5">
-              <AuditForm id="free-url" label="Your website" button="Run my free audit" layout="stack" />
+              <AuditForm id="free-url" label="Your HVAC company's website" button="Run my free audit" layout="stack" />
               <p className="text-center text-[13px] text-mist-3">No card needed. Results in a few minutes.</p>
             </div>
           </div>

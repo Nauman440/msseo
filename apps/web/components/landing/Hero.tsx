@@ -22,7 +22,7 @@ const STATS: { value: string; label: string; soon?: boolean }[] = [
   { value: '$79', label: 'a month to get started', soon: true },
 ];
 
-const TOOLS = ['WordPress', 'Shopify', 'Google Search Console', 'Google Analytics', 'Google Business Profile'];
+const TOOLS = ['WordPress', 'Google Search Console', 'Google Analytics', 'Google Business Profile'];
 
 export function TopBar() {
   return (

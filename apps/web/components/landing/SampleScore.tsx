@@ -16,7 +16,7 @@ export function SampleScore() {
   return (
     <figure className="flex flex-col gap-4 rounded-[20px] border border-border bg-surface p-6 text-ink shadow-lift">
       <div className="flex items-center justify-between gap-3">
-        <strong className="text-sm">SEO audit for yourdomain.com</strong>
+        <strong className="text-sm">SEO audit for yourhvaccompany.com</strong>
         <span className="rounded-pill bg-primary-chip px-2.5 py-0.5 text-xs font-bold text-primary-text">46 issues</span>
       </div>
       <div className="flex flex-wrap items-center gap-5">
@@ -52,7 +52,7 @@ export function SampleScore() {
         </ul>
       </div>
       <p className="rounded-control bg-warn-bg p-3 text-[13px] text-fail-text">
-        <strong>3 critical issues</strong> are hiding pages from Google. Fix them first.
+        <strong>3 critical issues</strong> are hiding your AC repair and furnace pages from Google. Fix them first.
       </p>
       <figcaption className="text-xs text-ink-2">Sample report preview</figcaption>
     </figure>

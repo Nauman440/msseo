@@ -3,15 +3,15 @@ import { Check } from './icons';
 import { Container, CtaBlock, SectionHeader } from './primitives';
 
 const CADENCES = [
-  { tag: 'Daily', when: 'Every day', title: 'Alerts only when it matters', items: ['Site down or SSL problems', 'robots.txt or noindex changes', 'Sudden drops in clicks', 'New reviews and replies to approve'] },
+  { tag: 'Daily', when: 'Every day', title: 'Alerts only when it matters', items: ['Site down or SSL problems', 'robots.txt or noindex changes', 'Sudden drops in clicks', 'New Google reviews and replies to approve'] },
   { tag: 'Weekly', when: 'Every week', title: 'Your progress summary', items: ['Changes made and awaiting approval', 'Results checked at 7, 14 and 28 days', 'AI search visibility score', 'Top 5 actions for next week'] },
-  { tag: 'Monthly', when: 'Every month', title: 'Results you can show anyone', items: ['Clicks, calls and form leads from search', 'Rankings and map visibility', 'What worked and what did not', 'The plan for next month'] },
+  { tag: 'Monthly', when: 'Every month', title: 'Results you can show anyone', items: ['Calls, service requests and booked jobs from search', 'Rankings and map pack visibility across your service area', 'What worked and what did not', 'The plan for next month'] },
 ];
 
 const ALERTS = [
   { label: 'Urgent', cls: 'bg-high-bg text-high-text', text: 'robots.txt changed. Review the difference now.' },
   { label: 'Notice', cls: 'bg-amber-bg text-amber-text', text: 'Organic clicks are 18% below the usual weekday level.' },
-  { label: 'Good', cls: 'bg-pass-bg text-pass-text', text: 'New 5-star review received. Reply drafted for approval.' },
+  { label: 'Good', cls: 'bg-pass-bg text-pass-text', text: 'New 5-star review for a furnace repair. Reply drafted for approval.' },
 ];
 
 // Sample weekly clicks (share of the tallest bar), as drawn in the design.

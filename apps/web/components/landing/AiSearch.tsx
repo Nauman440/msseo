@@ -4,9 +4,9 @@ import { Container, CtaBlock, Panel, SectionHeader } from './primitives';
 const QUESTION = 'Who is the best AC repair company in [your city]?';
 
 const STEPS = [
-  { title: 'Track', body: 'We ask AI assistants the questions your customers ask, every week, and record who they recommend.' },
+  { title: 'Track', body: 'We ask AI assistants the questions homeowners ask, like who to call for a broken AC, every week, and record which HVAC companies they recommend.' },
   { title: 'Fix', body: 'Allow AI crawlers, add schema markup, and make your key pages easy for assistants to quote.' },
-  { title: 'Strengthen', body: 'Add clear answers, FAQs, reviews and trust signals, and build presence on sites AI assistants rely on.' },
+  { title: 'Strengthen', body: 'Add clear answers on repair costs and services, FAQs, reviews, licences and financing, and build presence on sites AI assistants rely on, such as Angi, Yelp and the BBB.' },
   { title: 'Measure', body: 'Your AI visibility score and the sources AI uses show whether you are being mentioned more.' },
 ];
 
@@ -20,12 +20,12 @@ function Exchange({ after }: { after: boolean }) {
       <p className="rounded-[14px] bg-canvas px-3.5 py-3 text-[15px] leading-[1.6]">
         {after ? (
           <>
-            <strong>[YOUR BUSINESS]</strong> is a well-reviewed option: 24-hour service, licensed technicians and clear pricing. Other options include{' '}
+            <strong>[YOUR HVAC COMPANY]</strong> is a well-reviewed option: 24-hour AC repair, licensed technicians and upfront pricing. Other options include{' '}
             <strong>[Competitor A]</strong> and <strong>[Competitor B]</strong>.
           </>
         ) : (
           <>
-            Here are a few well-known options: <strong>[Competitor A]</strong>, <strong>[Competitor B]</strong> and <strong>[Competitor C]</strong>. Your business is not
+            Here are a few well-known options: <strong>[Competitor A]</strong>, <strong>[Competitor B]</strong> and <strong>[Competitor C]</strong>. Your company is not
             mentioned.
           </>
         )}
