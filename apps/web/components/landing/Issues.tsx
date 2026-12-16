@@ -23,7 +23,7 @@ const AREAS: { icon: IconName; title: string; counts: string; intro: string; gro
     groups: {
       fixed: ['Missing or duplicate title tags', 'Titles that are too short or too long', 'Missing and duplicate meta descriptions', 'Missing or multiple H1 and heading order', 'Missing and duplicate image alt text', 'Weak internal links and orphan pages'],
       drafted: ['Thin or outdated pages', 'FAQs and direct answers for AI search'],
-      guided: ['Two pages competing for one keyword', 'Missing reviews, testimonials and licences'],
+      guided: ['Two pages competing for one keyword', 'Missing reviews, licences, insurance and financing details'],
       monitored: ['Pages losing traffic'],
     },
   },
@@ -35,7 +35,7 @@ const AREAS: { icon: IconName; title: string; counts: string; intro: string; gro
     groups: {
       fixed: ['Broken backlinks pointing to deleted pages'],
       drafted: ['Lost backlinks to win back', 'Brand mentions without a link', 'Review requests and reply drafts'],
-      guided: ['Competitor links you do not have', 'Inconsistent name, address and phone', 'Missing local directory listings'],
+      guided: ['Competitor links you do not have', 'Inconsistent company name, address and phone', 'Missing HVAC directory listings (Angi, HomeAdvisor, BBB, Yelp)'],
       monitored: ['Spammy link spikes', 'New reviews and mentions'],
     },
   },

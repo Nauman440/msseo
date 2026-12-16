@@ -32,7 +32,7 @@ export function AuditForm({
         <label htmlFor={id} className={cn('text-[13px] font-bold text-mist-2', hideLabel && 'sr-only')}>
           {label}
         </label>
-        <input id={id} name="url" type="text" inputMode="url" autoComplete="url" required placeholder="https://yourdomain.com" className={INPUT} />
+        <input id={id} name="url" type="text" inputMode="url" autoComplete="url" required placeholder="https://yourhvaccompany.com" className={INPUT} />
       </div>
       <button type="submit" className={cn(BUTTON, layout === 'stack' && 'w-full')}>
         {button}

@@ -5,8 +5,8 @@ import { Container, CtaLink, Panel, Section, SectionHeader } from './primitives'
 const ROLES: { icon: IconName; title: string; body: string; plan: string }[] = [
   { icon: 'users', title: 'Customer success manager', body: 'One person who knows HVAC marketing, helps you get set up and answers your questions.', plan: 'All plans' },
   { icon: 'search', title: 'SEO specialists', body: 'Review your strategy and roadmap, and check risky changes before they reach you for approval.', plan: 'Growth and above' },
-  { icon: 'pen', title: 'Content editors', body: 'Edit every page and answer so it is accurate and sounds like your business.', plan: 'Growth and above' },
-  { icon: 'code', title: 'Developers', body: 'Handle the technical fixes that need hands-on work, such as speed and site structure.', plan: 'Full SEO package' },
+  { icon: 'pen', title: 'Content editors', body: 'Edit every page and answer so it is accurate and sounds like your HVAC company.', plan: 'Growth and above' },
+  { icon: 'code', title: 'Developers', body: 'Handle the technical fixes that need hands-on work, such as speed and service-area page structure.', plan: 'Full SEO package' },
   { icon: 'bars', title: 'Strategy and reporting', body: 'Walk you through your results and plan what comes next, in a monthly call.', plan: 'Growth and above' },
 ];
 
